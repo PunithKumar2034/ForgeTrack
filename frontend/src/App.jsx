@@ -2,6 +2,9 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import DevTokens from './pages/DevTokens';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
+import AttendanceMarking from './pages/AttendanceMarking';
+import CSVImport from './pages/CSVImport';
+import MaterialsManager from './pages/MaterialsManager';
 import StudentHistory from './pages/StudentHistory';
 import Forbidden from './pages/Forbidden';
 import AppLayout from './components/Layout/AppLayout';
@@ -12,7 +15,7 @@ const Placeholder = ({ title }) => (
   <div className="space-y-6">
     <h1 className="text-display-md text-fg-primary">{title}</h1>
     <div className="bg-surface bg-card-gradient border border-border-subtle rounded-2xl p-8 min-h-[400px] flex items-center justify-center">
-      <p className="text-fg-secondary italic">Building Phase 3 - Mentor CRUD...</p>
+      <p className="text-fg-secondary italic">Building Phase 4 - Advanced Analytics...</p>
     </div>
   </div>
 );
@@ -34,10 +37,10 @@ function App() {
         }>
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="dashboard" element={<Dashboard />} />
-          <Route path="attendance" element={<Placeholder title="Mark Attendance" />} />
+          <Route path="attendance" element={<AttendanceMarking />} />
           <Route path="history" element={<StudentHistory />} />
-          <Route path="materials" element={<Placeholder title="Class Materials" />} />
-          <Route path="upload" element={<Placeholder title="CSV Import Agent" />} />
+          <Route path="materials" element={<MaterialsManager />} />
+          <Route path="upload" element={<CSVImport />} />
         </Route>
 
         {/* Authenticated Student Routes */}

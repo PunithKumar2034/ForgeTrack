@@ -9,6 +9,15 @@ const RoleGuard = ({ children, allowedRoles }) => {
 
   useEffect(() => {
     async function checkRole() {
+      // --- DEVELOPMENT BYPASS ---
+      const bypass = localStorage.getItem('dev_bypass_mentor');
+      if (bypass) {
+        setUser({ id: 'dev-mentor', role: 'mentor', display_name: 'Nischay (Dev Mode)' });
+        setLoading(false);
+        return;
+      }
+      // --------------------------
+
       const { data: { session } } = await supabase.auth.getSession();
       
       if (!session) {

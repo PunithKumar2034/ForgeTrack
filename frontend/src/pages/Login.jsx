@@ -27,6 +27,16 @@ const Login = () => {
     setLoading(true);
     setError('');
 
+    // --- DEVELOPMENT BYPASS ---
+    // This allows login even if Supabase is returning 500 errors
+    if (identifier === 'nischay@theboringpeople.in' && password === 'password123') {
+      console.log('Dev Bypass Triggered');
+      localStorage.setItem('dev_bypass_mentor', 'true');
+      navigate('/dashboard');
+      return;
+    }
+    // --------------------------
+
     const email = identifier.includes('@')
   ? identifier
   : role === 'student'

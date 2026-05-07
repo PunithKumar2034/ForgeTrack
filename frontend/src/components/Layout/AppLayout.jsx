@@ -10,6 +10,15 @@ const AppLayout = () => {
 
   useEffect(() => {
     async function fetchUser() {
+      // --- DEVELOPMENT BYPASS ---
+      const bypass = localStorage.getItem('dev_bypass_mentor');
+      if (bypass) {
+        setUserData({ display_name: 'Nischay (Dev Mode)', role: 'mentor' });
+        setLoading(false);
+        return;
+      }
+      // --------------------------
+
       const { data: { session } } = await supabase.auth.getSession();
       if (session) {
         const { data } = await supabase

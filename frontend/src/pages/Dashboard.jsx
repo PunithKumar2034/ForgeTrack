@@ -34,15 +34,24 @@ const Dashboard = () => {
 
   useEffect(() => {
     async function fetchDashboardData() {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) return;
+      // --- DEVELOPMENT BYPASS ---
+      const bypass = localStorage.getItem('dev_bypass_mentor');
+      if (bypass) {
+        setMentor('Nischay (Dev Mode)');
+      }
+      // --------------------------
 
-      const { data: userData } = await supabase
-        .from('users')
-        .select('display_name')
-        .eq('id', session.user.id)
-        .single();
-      setMentor(userData?.display_name);
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session && !bypass) return;
+
+      if (session) {
+        const { data: userData } = await supabase
+          .from('users')
+          .select('display_name')
+          .eq('id', session.user.id)
+          .single();
+        setMentor(userData?.display_name);
+      }
 
       // 1. Ticker Stats
       const { count: sessionCount } = await supabase.from('sessions').select('*', { count: 'exact', head: true });

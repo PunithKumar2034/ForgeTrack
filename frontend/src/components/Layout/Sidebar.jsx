@@ -45,6 +45,8 @@ const Sidebar = ({ role, userName }) => {
   const sections = role === 'mentor' ? mentorNav : studentNav;
 
   const handleLogout = async () => {
+    localStorage.removeItem('dev_bypass_mentor');
+    localStorage.removeItem('dev_bypass_student');
     await supabase.auth.signOut();
     navigate('/login');
   };
