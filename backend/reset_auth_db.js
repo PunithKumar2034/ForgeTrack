@@ -15,6 +15,7 @@ async function reset() {
     // We do this because manual inserts into auth.users often cause 500 errors if metadata/instance_id/hashes are slightly off
     await client.query("DELETE FROM public.users;");
     await client.query("DELETE FROM auth.users;");
+    await client.query("DELETE FROM students;");
     
     await client.query("SET session_replication_role = 'origin';");
     
